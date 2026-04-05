@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "monorepo": true,
+  "root": "services",
+  "sourceRoot": "services",
+  "compilerOptions": {
+    "deleteOutDir": true
+  },
+  "projects": {
+    "gateway": {
+      "type": "application",
+      "root": "services/gateway",
+      "entryFile": "main",
+      "sourceRoot": "services/gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "services/gateway/tsconfig.app.json"
+      }
+    }
+  }
+}

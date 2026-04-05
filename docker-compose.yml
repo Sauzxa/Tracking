@@ -1,0 +1,55 @@
+name: parcel-tracking
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: tracking-rabbitmq
+    restart: unless-stopped
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-tracking_user}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-tracking_password}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - tracking-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: tracking-postgres
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tracking}
+      POSTGRES_USER: ${POSTGRES_USER:-tracking_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tracking_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - tracking-net
+
+  mongo:
+    image: mongo:7
+    container_name: tracking-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-tracking_root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-tracking_password}
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - tracking-net
+
+volumes:
+  rabbitmq_data:
+  postgres_data:
+  mongo_data:
+
+networks:
+  tracking-net:
+    driver: bridge
